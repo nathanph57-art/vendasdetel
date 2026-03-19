@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja Premium</title>
+
+<link href="https://i.pinimg.com/1200x/6f/df/87/6fdf8766c846687360fca45f0fafb0c5.jpg" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #000;
+    color: #fff;
+}
+
+/* NAVBAR */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    z-index: 1000;
+}
+
+header h1 {
+    font-weight: 700;
+}
+
+nav a {
+    margin-left: 25px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1510557880182-3a935c1a0c9a') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero div {
+    background: rgba(0,0,0,0.5);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.hero h2 {
+    font-size: 55px;
+}
+
+.hero p {
+    margin: 15px 0;
+    color: #ccc;
+}
+
+.hero button {
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    color: black;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    transform: scale(1.05);
+}
+
+/* PRODUTOS */
+.produtos {
+    padding: 100px 50px;
+    text-align: center;
+}
+
+.produtos h2 {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #111;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #aaa;
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #fff;
+    color: #000;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* DIFERENCIAL */
+.destaque {
+    padding: 100px 50px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.destaque img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+}
+
+.destaque div {
+    max-width: 500px;
+}
+
+.destaque h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: #aaa;
+}
+
+/* Fundo escuro */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+/* Caixa central */
+.modal-content{
+background:#fff;
+padding:30px;
+border-radius:12px;
+max-width:500px;
+text-align:center;
+animation: aparecer 0.3s ease;
+}
+
+/* Botão fechar */
+.fechar{
+margin-top:20px;
+padding:10px 20px;
+background:red;
+color:#fff;
+border:none;
+cursor:pointer;
+}
+
+/* Animação */
+@keyframes aparecer{
+from{
+transform:scale(0.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Apple</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#produtos">Apple</a>
+        <a href="#sobre">Samsung</a>
+        <a href="#sobre">Xiaomi</a>
+        <a href="#sobre">Motorola</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h2></h2>
+        <p>Smartphones premium com tecnologia de ponta</p>
+        <button class="btn" onclick="abrirModal()">Saiba mais</button>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+        <h3>Mais informações</h3>
+        <p>Aqui você coloca a explicação completa: detalhes, benefícios, imagens, etc.</p>
+        
+        <button class="fechar" onclick="fecharModal()">Fechar</button>
+        </div>
+        </div>
+        
+        <script>
+        function abrirModal(){
+        document.getElementById("modal").style.display = "flex";
+        }
+        
+        function fecharModal(){
+        document.getElementById("modal").style.display = "none";
+        }
+        </script>
+    </div>
+</section>
+
+<section class="produtos" id="produtos">
+    <h2>Nossos Smartphones</h2>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1603898037225-3b6d5f9c2a0f">
+            <div class="card-content">
+                <h3>iPhone 15 Pro</h3>
+                <p>Desempenho extremo e design premium</p>
+                <button class="btn" onclick="abrirModal()">Saiba mais</button>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+        <h3>Mais informações</h3>
+        <p>Aqui você coloca a explicação completa: detalhes, benefícios, imagens, etc.</p>
+        
+        <button class="fechar" onclick="fecharModal()">Fechar</button>
+        </div>
+        </div>
+        
+        <script>
+        function abrirModal(){
+        document.getElementById("modal").style.display = "flex";
+        }
+        
+        function fecharModal(){
+        document.getElementById("modal").style.display = "none";
+        }
+        </script>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf">
+            <div class="card-content">
+                <h3>Galaxy S23 Ultra</h3>
+                <p>Câmera absurda e bateria potente</p>
+                <button class="btn" onclick="abrirModal()">Saiba mais</button>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+        <h3>Mais informações</h3>
+        <p>Aqui você coloca a explicação completa: detalhes, benefícios, imagens, etc.</p>
+        
+        <button class="fechar" onclick="fecharModal()">Fechar</button>
+        </div>
+        </div>
+        
+        <script>
+        function abrirModal(){
+        document.getElementById("modal").style.display = "flex";
+        }
+        
+        function fecharModal(){
+        document.getElementById("modal").style.display = "none";
+        }
+        </script>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+            <div class="card-content">
+                <h3>Xiaomi 13 Pro</h3>
+                <p>Ótimo custo-benefício premium</p>
+                <button class="btn" onclick="abrirModal()">Saiba mais</button>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+        <h3>Mais informações</h3>
+        <p>Aqui você coloca a explicação completa: detalhes, benefícios, imagens, etc.</p>
+        
+        <button class="fechar" onclick="fecharModal()">Fechar</button>
+        </div>
+        </div>
+        
+        <script>
+        function abrirModal(){
+        document.getElementById("modal").style.display = "flex";
+        }
+        
+        function fecharModal(){
+        document.getElementById("modal").style.display = "none";
+        }
+        </script>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="destaque" id="sobre">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+    <div>
+        <h2>Tecnologia de outro nível</h2>
+        <p>Trabalhamos com os melhores smartphones do mercado, oferecendo qualidade, garantia e inovação para você.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Premium Store - Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
